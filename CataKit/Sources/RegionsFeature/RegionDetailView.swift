@@ -2,6 +2,10 @@ import DesignSystem
 import Domain
 import SwiftUI
 
+#if DEBUG
+  import TestSupport
+#endif
+
 public struct RegionDetailView: View {
   @State private var viewModel: RegionDetailViewModel
   private let onSelectGrape: (String) -> Void
@@ -69,3 +73,47 @@ private struct RegionDetailContentView: View {
     .navigationTitle(detail.region.names.es)
   }
 }
+
+#if DEBUG
+  #Preview("Luján de Cuyo") {
+    NavigationStack {
+      RegionDetailView(
+        viewModel: RegionDetailViewModel(
+          regionId: "ar-mendoza-lujan-de-cuyo",
+          regionRepository: PreviewCatalog.regionRepository,
+          grapeRepository: PreviewCatalog.grapeRepository
+        ),
+        onSelectGrape: { _ in },
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+
+  #Preview("País (sin padre)") {
+    NavigationStack {
+      RegionDetailView(
+        viewModel: RegionDetailViewModel(
+          regionId: "ar",
+          regionRepository: PreviewCatalog.regionRepository,
+          grapeRepository: PreviewCatalog.grapeRepository
+        ),
+        onSelectGrape: { _ in },
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+
+  #Preview("No encontrada") {
+    NavigationStack {
+      RegionDetailView(
+        viewModel: RegionDetailViewModel(
+          regionId: "inexistente",
+          regionRepository: PreviewCatalog.regionRepository,
+          grapeRepository: PreviewCatalog.grapeRepository
+        ),
+        onSelectGrape: { _ in },
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+#endif

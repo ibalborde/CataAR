@@ -71,28 +71,8 @@ public struct SearchView: View {
     NavigationStack {
       SearchView(
         viewModel: SearchViewModel(
-          grapeRepository: FakeGrapeRepository(
-            result: .success([
-              GrapeFixture.make(
-                id: "malbec",
-                names: LocalizedText(values: ["es": "Malbec"]),
-                aliases: ["Côt", "Auxerrois"]
-              ),
-              GrapeFixture.make(
-                id: "torrontes-riojano",
-                names: LocalizedText(values: ["es": "Torrontés Riojano"]),
-                color: .white
-              ),
-            ])
-          ),
-          regionRepository: FakeRegionRepository(
-            result: .success([
-              RegionFixture.make(
-                id: "ar-mendoza-lujan-de-cuyo",
-                names: LocalizedText(values: ["es": "Luján de Cuyo"])
-              )
-            ])
-          )
+          grapeRepository: PreviewCatalog.grapeRepository,
+          regionRepository: PreviewCatalog.regionRepository
         ),
         onSelectGrape: { _ in },
         onSelectRegion: { _ in }

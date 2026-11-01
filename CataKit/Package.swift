@@ -35,12 +35,12 @@ let package = Package(
         ),
         .target(
             name: "GrapesFeature",
-            dependencies: ["Domain", "DesignSystem"],
+            dependencies: ["Domain", "DesignSystem", "TestSupport"],
             resources: [.process("Strings")]
         ),
         .target(
             name: "RegionsFeature",
-            dependencies: ["Domain", "DesignSystem"],
+            dependencies: ["Domain", "DesignSystem", "TestSupport"],
             resources: [.process("Strings")]
         ),
         .target(

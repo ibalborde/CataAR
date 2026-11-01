@@ -2,6 +2,10 @@ import DesignSystem
 import Domain
 import SwiftUI
 
+#if DEBUG
+  import TestSupport
+#endif
+
 public struct RegionsListView: View {
   @State private var viewModel: RegionsListViewModel
   private let onSelectRegion: (String) -> Void
@@ -55,3 +59,34 @@ private struct RegionRow: View {
     }
   }
 }
+
+#if DEBUG
+  #Preview("Con contenido") {
+    NavigationStack {
+      RegionsListView(
+        viewModel: RegionsListViewModel(repository: PreviewCatalog.regionRepository),
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+
+  #Preview("Vacía") {
+    NavigationStack {
+      RegionsListView(
+        viewModel: RegionsListViewModel(repository: FakeRegionRepository(result: .success([]))),
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+
+  #Preview("Error") {
+    NavigationStack {
+      RegionsListView(
+        viewModel: RegionsListViewModel(
+          repository: FakeRegionRepository(result: .failure(.notFound(id: "regions")))
+        ),
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+#endif

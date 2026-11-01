@@ -2,6 +2,10 @@ import DesignSystem
 import Domain
 import SwiftUI
 
+#if DEBUG
+  import TestSupport
+#endif
+
 public struct GrapesListView: View {
   @State private var viewModel: GrapesListViewModel
   private let onSelectGrape: (String) -> Void
@@ -55,3 +59,34 @@ private struct GrapeRow: View {
     }
   }
 }
+
+#if DEBUG
+  #Preview("Con contenido") {
+    NavigationStack {
+      GrapesListView(
+        viewModel: GrapesListViewModel(repository: PreviewCatalog.grapeRepository),
+        onSelectGrape: { _ in }
+      )
+    }
+  }
+
+  #Preview("Vacía") {
+    NavigationStack {
+      GrapesListView(
+        viewModel: GrapesListViewModel(repository: FakeGrapeRepository(result: .success([]))),
+        onSelectGrape: { _ in }
+      )
+    }
+  }
+
+  #Preview("Error") {
+    NavigationStack {
+      GrapesListView(
+        viewModel: GrapesListViewModel(
+          repository: FakeGrapeRepository(result: .failure(.notFound(id: "grapes")))
+        ),
+        onSelectGrape: { _ in }
+      )
+    }
+  }
+#endif

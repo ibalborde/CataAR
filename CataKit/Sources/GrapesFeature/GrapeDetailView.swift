@@ -2,6 +2,10 @@ import DesignSystem
 import Domain
 import SwiftUI
 
+#if DEBUG
+  import TestSupport
+#endif
+
 public struct GrapeDetailView: View {
   @State private var viewModel: GrapeDetailViewModel
   private let onSelectGrape: (String) -> Void
@@ -75,3 +79,33 @@ private struct GrapeDetailContentView: View {
     .navigationTitle(detail.grape.names.es)
   }
 }
+
+#if DEBUG
+  #Preview("Malbec") {
+    NavigationStack {
+      GrapeDetailView(
+        viewModel: GrapeDetailViewModel(
+          grapeId: "malbec",
+          grapeRepository: PreviewCatalog.grapeRepository,
+          descriptorRepository: PreviewCatalog.descriptorRepository
+        ),
+        onSelectGrape: { _ in },
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+
+  #Preview("No encontrada") {
+    NavigationStack {
+      GrapeDetailView(
+        viewModel: GrapeDetailViewModel(
+          grapeId: "inexistente",
+          grapeRepository: PreviewCatalog.grapeRepository,
+          descriptorRepository: PreviewCatalog.descriptorRepository
+        ),
+        onSelectGrape: { _ in },
+        onSelectRegion: { _ in }
+      )
+    }
+  }
+#endif
