@@ -26,11 +26,14 @@ public struct RegionsListView: View {
     switch viewModel.state {
     case .loading:
       ProgressView()
-    case .loaded(let regions):
-      List(regions) { region in
-        RegionRow(region: region)
-          .contentShape(Rectangle())
-          .onTapGesture { onSelectRegion(region.id) }
+    case .loaded(let nodes):
+      List(nodes) { node in
+        Button {
+          onSelectRegion(node.id)
+        } label: {
+          NavigationRowLabel { RegionRow(node: node) }
+        }
+        .buttonStyle(.plain)
       }
     case .empty:
       ContentUnavailableView(
@@ -47,16 +50,25 @@ public struct RegionsListView: View {
 }
 
 private struct RegionRow: View {
-  let region: Region
+  let node: RegionNode
+
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.xs) {
-      Text(region.names.es)
+      Text(node.region.names.es)
         .font(.headline)
-      Text(String(localized: region.level.displayNameKey, bundle: .module))
+      Text(String(localized: node.region.level.displayNameKey, bundle: .module))
         .font(.subheadline)
         .foregroundStyle(.secondary)
     }
+    .padding(.leading, indentation)
+  }
+
+  /// Indentation hints at the hierarchy; dropped at accessibility sizes where width is scarce
+  /// and the level subtitle already conveys it.
+  private var indentation: CGFloat {
+    dynamicTypeSize.isAccessibilitySize ? 0 : CGFloat(node.depth) * Spacing.m
   }
 }
 

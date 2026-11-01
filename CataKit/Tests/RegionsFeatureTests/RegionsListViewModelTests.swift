@@ -16,18 +16,30 @@ struct RegionsListViewModelTests {
     }
   }
 
-  @Test("load() populates loaded state with non-empty results")
-  func loadPopulatesLoadedState() async {
-    let regions = [RegionFixture.make(id: "ar-mendoza"), RegionFixture.make(id: "ar-salta")]
+  @Test("load() exposes regions in hierarchical order with depth")
+  func loadPopulatesHierarchicalState() async {
+    let regions = [
+      RegionFixture.make(
+        id: "ar-salta", parentId: "ar", names: LocalizedText(values: ["es": "Salta"])),
+      RegionFixture.make(
+        id: "ar-mendoza-lujan-de-cuyo",
+        parentId: "ar-mendoza",
+        names: LocalizedText(values: ["es": "Luján de Cuyo"])
+      ),
+      RegionFixture.make(id: "ar", names: LocalizedText(values: ["es": "Argentina"])),
+      RegionFixture.make(
+        id: "ar-mendoza", parentId: "ar", names: LocalizedText(values: ["es": "Mendoza"])),
+    ]
     let viewModel = RegionsListViewModel(
       repository: FakeRegionRepository(result: .success(regions))
     )
     await viewModel.load()
-    guard case .loaded(let loadedRegions) = viewModel.state else {
+    guard case .loaded(let nodes) = viewModel.state else {
       Issue.record("expected .loaded, got \(viewModel.state)")
       return
     }
-    #expect(loadedRegions.map(\.id) == ["ar-mendoza", "ar-salta"])
+    #expect(nodes.map(\.id) == ["ar", "ar-mendoza", "ar-mendoza-lujan-de-cuyo", "ar-salta"])
+    #expect(nodes.map(\.depth) == [0, 1, 2, 1])
   }
 
   @Test("load() maps an empty result to the empty state")

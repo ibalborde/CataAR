@@ -5,7 +5,7 @@ import Observation
 @MainActor
 @Observable
 public final class RegionsListViewModel {
-  public private(set) var state: ViewState<[Region]> = .loading
+  public private(set) var state: ViewState<[RegionNode]> = .loading
 
   private let repository: RegionRepository
 
@@ -17,7 +17,7 @@ public final class RegionsListViewModel {
     state = .loading
     do {
       let regions = try await repository.allRegions()
-      state = regions.isEmpty ? .empty : .loaded(regions)
+      state = regions.isEmpty ? .empty : .loaded(RegionHierarchy.flatten(regions))
     } catch {
       state = .failed(error)
     }

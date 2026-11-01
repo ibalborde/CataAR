@@ -28,9 +28,12 @@ public struct GrapesListView: View {
       ProgressView()
     case .loaded(let grapes):
       List(grapes) { grape in
-        GrapeRow(grape: grape)
-          .contentShape(Rectangle())
-          .onTapGesture { onSelectGrape(grape.id) }
+        Button {
+          onSelectGrape(grape.id)
+        } label: {
+          NavigationRowLabel { GrapeRow(grape: grape) }
+        }
+        .buttonStyle(.plain)
       }
     case .empty:
       ContentUnavailableView(

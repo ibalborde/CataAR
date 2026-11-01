@@ -12,7 +12,7 @@ struct SearchResultsList: View {
       Button {
         select(result)
       } label: {
-        SearchResultRow(result: result)
+        NavigationRowLabel { SearchResultRow(result: result) }
       }
       .buttonStyle(.plain)
     }
