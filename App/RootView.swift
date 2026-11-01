@@ -1,3 +1,4 @@
+import AboutFeature
 import GrapesFeature
 import RegionsFeature
 import SearchFeature
@@ -9,12 +10,14 @@ struct RootView: View {
   @State private var selectedTab: AppTab = .grapes
   @State private var grapesPath = NavigationPath()
   @State private var regionsPath = NavigationPath()
+  @State private var isAboutPresented = false
 
   var body: some View {
     TabView(selection: $selectedTab) {
       Tab(String(localized: "tab.grapes"), systemImage: "wineglass", value: .grapes) {
         NavigationStack(path: $grapesPath) {
           grapesFactory.makeRoot(onSelectGrape: pushGrape)
+            .aboutButton { isAboutPresented = true }
             .navigationDestination(for: GrapesRoute.self) { route in
               switch route {
               case .list:
@@ -29,6 +32,7 @@ struct RootView: View {
       Tab(String(localized: "tab.regions"), systemImage: "map", value: .regions) {
         NavigationStack(path: $regionsPath) {
           regionsFactory.makeRoot(onSelectRegion: pushRegion)
+            .aboutButton { isAboutPresented = true }
             .navigationDestination(for: RegionsRoute.self) { route in
               switch route {
               case .list:
@@ -45,6 +49,11 @@ struct RootView: View {
         role: .search
       ) {
         SearchTabStack(container: container)
+      }
+    }
+    .sheet(isPresented: $isAboutPresented) {
+      NavigationStack {
+        container.makeAboutFeatureFactory().makeRoot()
       }
     }
   }
@@ -116,6 +125,19 @@ private struct SearchTabStack: View {
 
   private func pushRegion(_ regionId: String) {
     path.append(RegionsRoute.detail(regionId: regionId))
+  }
+}
+
+extension View {
+  /// Toolbar button that opens the About sheet, shown on the root list of each tab.
+  fileprivate func aboutButton(action: @escaping () -> Void) -> some View {
+    toolbar {
+      ToolbarItem(placement: .topBarTrailing) {
+        Button(action: action) {
+          Label(String(localized: "about.open"), systemImage: "info.circle")
+        }
+      }
+    }
   }
 }
 

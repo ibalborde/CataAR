@@ -67,6 +67,20 @@ final class CataARFlowsUITests: XCTestCase {
   }
 
   @MainActor
+  func testAboutShowsVersionsAndResponsibleDrinkingNotice() {
+    app.navigationBars.buttons["Acerca de"].tap()
+    XCTAssertTrue(app.navigationBars["Acerca de"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["Beber con moderación."].exists)
+    XCTAssertTrue(app.staticTexts["Prohibida su venta a menores de 18 años."].exists)
+    let contentVersion = app.descendants(matching: .any)
+      .matching(NSPredicate(format: "label CONTAINS '2026.10.1' OR value CONTAINS '2026.10.1'"))
+    XCTAssertGreaterThan(contentVersion.count, 0)
+
+    app.buttons["Listo"].tap()
+    XCTAssertTrue(app.navigationBars["Cepas"].waitForExistence(timeout: 5))
+  }
+
+  @MainActor
   private func scrollUntilHittable(_ element: XCUIElement, maxSwipes: Int = 12) {
     var swipes = 0
     while !element.isHittable && swipes < maxSwipes {

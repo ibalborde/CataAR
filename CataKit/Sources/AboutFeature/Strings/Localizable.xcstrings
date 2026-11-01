@@ -1,0 +1,170 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "about.authorship": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fichas son de redacción propia, elaboradas a partir de las fuentes que se listan abajo. Cada ficha indica sus fuentes y la fecha de consulta."
+          }
+        }
+      }
+    },
+    "about.authorship.title": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre el contenido"
+          }
+        }
+      }
+    },
+    "about.done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "about.error": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cargar la información"
+          }
+        }
+      }
+    },
+    "about.responsible.law": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendas establecidas por la Ley 24.788 de Lucha contra el Alcoholismo."
+          }
+        }
+      }
+    },
+    "about.responsible.minors": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prohibida su venta a menores de 18 años."
+          }
+        }
+      }
+    },
+    "about.responsible.moderation": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beber con moderación."
+          }
+        }
+      }
+    },
+    "about.responsible.title": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consumo responsable"
+          }
+        }
+      }
+    },
+    "about.sources %lld": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fuente (%lld)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fuentes (%lld)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "about.sources.citedBy %lld": {
+      "localizations": {
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Citada en %lld ficha"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Citada en %lld fichas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "about.title": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        }
+      }
+    },
+    "about.version": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión"
+          }
+        }
+      }
+    },
+    "about.version.app": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "about.version.content": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenido"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

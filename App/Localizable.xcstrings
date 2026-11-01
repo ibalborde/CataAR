@@ -1,6 +1,11 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
+    "about.open" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acerca de" } }
+      }
+    },
     "tab.grapes" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Cepas" } }
