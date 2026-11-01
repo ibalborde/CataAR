@@ -10,6 +10,11 @@
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Zonas" } }
       }
+    },
+    "tab.search" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar" } }
+      }
     }
   },
   "version" : "1.0"

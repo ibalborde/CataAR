@@ -28,6 +28,8 @@ targets:
         product: GrapesFeature
       - package: CataKit
         product: RegionsFeature
+      - package: CataKit
+        product: SearchFeature
     settings:
       base:
         SWIFT_VERSION: "6.0"

@@ -3,6 +3,7 @@ import Data
 import Domain
 import GrapesFeature
 import RegionsFeature
+import SearchFeature
 
 @MainActor
 struct AppContainer {
@@ -37,5 +38,9 @@ struct AppContainer {
       grapeRepository: grapeRepository,
       onSelectGrape: onSelectGrape
     )
+  }
+
+  func makeSearchFeatureFactory() -> SearchFeatureFactory {
+    SearchFeatureFactory(grapeRepository: grapeRepository, regionRepository: regionRepository)
   }
 }

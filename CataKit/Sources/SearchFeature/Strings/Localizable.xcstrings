@@ -1,0 +1,86 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "regionLevel.country" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "País" } }
+      }
+    },
+    "regionLevel.department" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Departamento" } }
+      }
+    },
+    "regionLevel.district" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Distrito" } }
+      }
+    },
+    "regionLevel.gi" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Indicación Geográfica" } }
+      }
+    },
+    "regionLevel.province" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Provincia" } }
+      }
+    },
+    "regionLevel.region" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Región" } }
+      }
+    },
+    "search.empty" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay contenido para buscar" } }
+      }
+    },
+    "search.error" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar el contenido" } }
+      }
+    },
+    "search.idle.description" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscá cepas por nombre o sinónimo, y zonas por nombre." } }
+      }
+    },
+    "search.idle.title" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar cepas y zonas" } }
+      }
+    },
+    "search.prompt" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Malbec, Côt, Luján de Cuyo…" } }
+      }
+    },
+    "search.result.alias %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "También conocida como %@" } }
+      }
+    },
+    "search.title" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscar" } }
+      }
+    },
+    "wineColor.red" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tinto" } }
+      }
+    },
+    "wineColor.rosado" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Rosado" } }
+      }
+    },
+    "wineColor.white" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Blanco" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

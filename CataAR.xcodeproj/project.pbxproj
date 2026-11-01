@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		3B01A02BB20362E2ABA24740 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C008E8634A866241725078 /* RootView.swift */; };
+		42FA869B6DF14764A7CBE132 /* SearchFeature in Frameworks */ = {isa = PBXBuildFile; productRef = BAC53A64C19AF6F255F32028 /* SearchFeature */; };
 		456C53963B2170120835AD17 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D867082D7B5BDE098D384EF /* AppContainer.swift */; };
 		48487DD49CF667873AD5BE31 /* GrapesFeature in Frameworks */ = {isa = PBXBuildFile; productRef = F4D18D39032AFB8A96FF75E8 /* GrapesFeature */; };
 		4D978DAA4D9220B3A1E5F9A6 /* CataARApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9CC21FAB01A5D4E319F8824 /* CataARApp.swift */; };
@@ -50,6 +51,7 @@
 				FB5124068A1FD80BFF7FDF42 /* DesignSystem in Frameworks */,
 				48487DD49CF667873AD5BE31 /* GrapesFeature in Frameworks */,
 				58E8C018442364C70088AEA1 /* RegionsFeature in Frameworks */,
+				42FA869B6DF14764A7CBE132 /* SearchFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,6 +144,7 @@
 				6B6F0B5023BF306436F0E7DA /* DesignSystem */,
 				F4D18D39032AFB8A96FF75E8 /* GrapesFeature */,
 				7665F27BED2FD2DCA41113FA /* RegionsFeature */,
+				BAC53A64C19AF6F255F32028 /* SearchFeature */,
 			);
 			productName = CataAR;
 			productReference = A4AC4D20662AE758CED00585 /* CataAR.app */;
@@ -478,6 +481,10 @@
 		AEA46788772B46C7C0EA6B0F /* Domain */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Domain;
+		};
+		BAC53A64C19AF6F255F32028 /* SearchFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SearchFeature;
 		};
 		D6B41E0FDE10490E631AC676 /* ContentBundle */ = {
 			isa = XCSwiftPackageProductDependency;

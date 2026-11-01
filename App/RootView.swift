@@ -1,43 +1,51 @@
 import GrapesFeature
 import RegionsFeature
+import SearchFeature
 import SwiftUI
 
 struct RootView: View {
   let container: AppContainer
 
-  @State private var selectedTab: Tab = .grapes
+  @State private var selectedTab: AppTab = .grapes
   @State private var grapesPath = NavigationPath()
   @State private var regionsPath = NavigationPath()
 
   var body: some View {
     TabView(selection: $selectedTab) {
-      NavigationStack(path: $grapesPath) {
-        grapesFactory.makeRoot(onSelectGrape: pushGrape)
-          .navigationDestination(for: GrapesRoute.self) { route in
-            switch route {
-            case .list:
-              grapesFactory.makeRoot(onSelectGrape: pushGrape)
-            case .detail(let grapeId):
-              grapesFactory.makeDetail(grapeId: grapeId, onSelectGrape: pushGrape)
+      Tab(String(localized: "tab.grapes"), systemImage: "wineglass", value: .grapes) {
+        NavigationStack(path: $grapesPath) {
+          grapesFactory.makeRoot(onSelectGrape: pushGrape)
+            .navigationDestination(for: GrapesRoute.self) { route in
+              switch route {
+              case .list:
+                grapesFactory.makeRoot(onSelectGrape: pushGrape)
+              case .detail(let grapeId):
+                grapesFactory.makeDetail(grapeId: grapeId, onSelectGrape: pushGrape)
+              }
             }
-          }
+        }
       }
-      .tabItem { Label(String(localized: "tab.grapes"), systemImage: "wineglass") }
-      .tag(Tab.grapes)
 
-      NavigationStack(path: $regionsPath) {
-        regionsFactory.makeRoot(onSelectRegion: pushRegion)
-          .navigationDestination(for: RegionsRoute.self) { route in
-            switch route {
-            case .list:
-              regionsFactory.makeRoot(onSelectRegion: pushRegion)
-            case .detail(let regionId):
-              regionsFactory.makeDetail(regionId: regionId, onSelectRegion: pushRegion)
+      Tab(String(localized: "tab.regions"), systemImage: "map", value: .regions) {
+        NavigationStack(path: $regionsPath) {
+          regionsFactory.makeRoot(onSelectRegion: pushRegion)
+            .navigationDestination(for: RegionsRoute.self) { route in
+              switch route {
+              case .list:
+                regionsFactory.makeRoot(onSelectRegion: pushRegion)
+              case .detail(let regionId):
+                regionsFactory.makeDetail(regionId: regionId, onSelectRegion: pushRegion)
+              }
             }
-          }
+        }
       }
-      .tabItem { Label(String(localized: "tab.regions"), systemImage: "map") }
-      .tag(Tab.regions)
+
+      Tab(
+        String(localized: "tab.search"), systemImage: "magnifyingglass", value: .search,
+        role: .search
+      ) {
+        SearchTabStack(container: container)
+      }
     }
   }
 
@@ -64,9 +72,57 @@ struct RootView: View {
   }
 }
 
-private enum Tab: Hashable {
+/// Search keeps its own stack: results and every cross-link followed from them push here,
+/// so the user never loses the query by being bounced to another tab.
+private struct SearchTabStack: View {
+  let container: AppContainer
+
+  @State private var path = NavigationPath()
+
+  var body: some View {
+    NavigationStack(path: $path) {
+      container.makeSearchFeatureFactory()
+        .makeRoot(onSelectGrape: pushGrape, onSelectRegion: pushRegion)
+        .navigationDestination(for: GrapesRoute.self) { route in
+          switch route {
+          case .list:
+            grapesFactory.makeRoot(onSelectGrape: pushGrape)
+          case .detail(let grapeId):
+            grapesFactory.makeDetail(grapeId: grapeId, onSelectGrape: pushGrape)
+          }
+        }
+        .navigationDestination(for: RegionsRoute.self) { route in
+          switch route {
+          case .list:
+            regionsFactory.makeRoot(onSelectRegion: pushRegion)
+          case .detail(let regionId):
+            regionsFactory.makeDetail(regionId: regionId, onSelectRegion: pushRegion)
+          }
+        }
+    }
+  }
+
+  private var grapesFactory: GrapesFeatureFactory {
+    container.makeGrapesFeatureFactory(onSelectRegion: pushRegion)
+  }
+
+  private var regionsFactory: RegionsFeatureFactory {
+    container.makeRegionsFeatureFactory(onSelectGrape: pushGrape)
+  }
+
+  private func pushGrape(_ grapeId: String) {
+    path.append(GrapesRoute.detail(grapeId: grapeId))
+  }
+
+  private func pushRegion(_ regionId: String) {
+    path.append(RegionsRoute.detail(regionId: regionId))
+  }
+}
+
+private enum AppTab: Hashable {
   case grapes
   case regions
+  case search
 }
 
 #Preview {
