@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2C8282600AA05A9803A10902 /* CataARFlowsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6145125B6D8BB20A5E89A124 /* CataARFlowsUITests.swift */; };
 		3B01A02BB20362E2ABA24740 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C008E8634A866241725078 /* RootView.swift */; };
 		42FA869B6DF14764A7CBE132 /* SearchFeature in Frameworks */ = {isa = PBXBuildFile; productRef = BAC53A64C19AF6F255F32028 /* SearchFeature */; };
 		456C53963B2170120835AD17 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D867082D7B5BDE098D384EF /* AppContainer.swift */; };
@@ -31,6 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6145125B6D8BB20A5E89A124 /* CataARFlowsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CataARFlowsUITests.swift; sourceTree = "<group>"; };
 		86F2396D0F14949F9AC0ED0D /* CataKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CataKit; path = CataKit; sourceTree = SOURCE_ROOT; };
 		8D867082D7B5BDE098D384EF /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
 		9D37E5F1B6797C1DD4B5EE8F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -71,6 +73,7 @@
 		65868175E9FC69F76D8F58F6 /* CataARUITests */ = {
 			isa = PBXGroup;
 			children = (
+				6145125B6D8BB20A5E89A124 /* CataARFlowsUITests.swift */,
 			);
 			path = CataARUITests;
 			sourceTree = "<group>";
@@ -213,6 +216,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2C8282600AA05A9803A10902 /* CataARFlowsUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
