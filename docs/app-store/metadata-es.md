@@ -31,7 +31,7 @@ Mendoza (Luján de Cuyo, Valle de Uco, San Rafael), Salta (Cafayate), San Juan (
 
 NAVEGACIÓN CRUZADA Y BÚSQUEDA
 Pasá de una cepa a las zonas donde se expresa y de una zona a sus cepas principales. Buscá por nombre o
-sinónimo (por ejemplo, “Côt” encuentra Malbec), con o sin tildes.
+sinónimo (por ejemplo, “Côt” encuentra Malbec) o por aroma (“violeta”, “pimienta negra”), con o sin tildes.
 
 FUENTES CITADAS
 Cada ficha indica sus fuentes con fecha de consulta: estadísticas del INV, legislación vigente y referencias
@@ -45,14 +45,15 @@ Beber con moderación. Prohibida su venta a menores de 18 años.
 ## Palabras clave (≤100, separadas por coma sin espacios)
 vino,cata,sommelier,malbec,torrontes,mendoza,cepas,enologia,degustacion,terroir,salta,bodega
 
-## Notas de la versión 1.0.0
-Primera versión: fichas de 8 cepas y 6 zonas, búsqueda por nombre y sinónimo, y navegación entre cepas y zonas.
+## Notas de la versión 1.1.0
+Primera versión: fichas de 8 cepas y 6 zonas, navegación entre cepas y zonas, y búsqueda por nombre, sinónimo
+o aroma (por ejemplo, “violeta” muestra las cepas con esa nota y si es primaria, secundaria o terciaria).
 
 ## Categoría
 Principal: Referencia. Secundaria: Educación.
 
 ## Privacidad de la app (App Privacy)
-"Data Not Collected": la app no tiene red, analítica ni SDKs de terceros (coherente con el código a la v1.0.0).
+"Data Not Collected": la app no tiene red, analítica ni SDKs de terceros (coherente con el código a la v1.1.0).
 
 ## Clasificación por edad — a responder por el dueño
 La app trata íntegramente sobre vino: en "Alcohol, Tobacco, or Drug Use or References" corresponde declarar la
