@@ -96,6 +96,11 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Intensidad de color" } }
       }
     },
+    "grapes.detail.structure.value %lld" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%lld de 5" } }
+      }
+    },
     "grapes.detail.structure.tannin" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tanino" } }

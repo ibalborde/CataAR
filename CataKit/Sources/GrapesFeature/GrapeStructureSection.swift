@@ -30,24 +30,38 @@ private struct StructureRow: View {
   let labelKey: String.LocalizationValue
   let value: Int
 
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
   var body: some View {
-    HStack {
-      Text(String(localized: labelKey, bundle: .module))
-        .frame(width: 140, alignment: .leading)
+    let layout =
+      dynamicTypeSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+      : AnyLayout(HStackLayout(spacing: Spacing.m))
+    let label = String(localized: labelKey, bundle: .module)
+
+    layout {
+      Text(label)
+        .frame(maxWidth: .infinity, alignment: .leading)
       StructureScaleView(value: value)
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(label)
+    .accessibilityValue(
+      String(localized: "grapes.detail.structure.value \(value)", bundle: .module))
   }
 }
 
 private struct StructureScaleView: View {
   let value: Int
 
+  @ScaledMetric(relativeTo: .body) private var dotSize: CGFloat = 10
+
   var body: some View {
     HStack(spacing: Spacing.xs) {
       ForEach(1...5, id: \.self) { step in
         Circle()
           .fill(step <= value ? Color.accentColor : Color.secondary.opacity(0.25))
-          .frame(width: 10, height: 10)
+          .frame(width: dotSize, height: dotSize)
       }
     }
   }
