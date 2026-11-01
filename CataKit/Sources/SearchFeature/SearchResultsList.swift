@@ -61,10 +61,16 @@ private struct SearchResultRow: View {
 
   private var subtitle: String {
     switch result {
-    case .grape(_, _, _, .some(let alias)):
-      String(localized: "search.result.alias \(alias)", bundle: .module)
-    case .grape(_, _, let color, nil):
+    case .grape(_, _, let color, .name):
       String(localized: color.displayNameKey, bundle: .module)
+    case .grape(_, _, _, .alias(let alias)):
+      String(localized: "search.result.alias \(alias)", bundle: .module)
+    case .grape(_, _, _, .aroma(let name, .primary)):
+      String(localized: "search.result.aroma.primary \(name)", bundle: .module)
+    case .grape(_, _, _, .aroma(let name, .secondary)):
+      String(localized: "search.result.aroma.secondary \(name)", bundle: .module)
+    case .grape(_, _, _, .aroma(let name, .tertiary)):
+      String(localized: "search.result.aroma.tertiary \(name)", bundle: .module)
     case .region(_, _, let level):
       String(localized: level.displayNameKey, bundle: .module)
     }

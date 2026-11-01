@@ -22,11 +22,13 @@ struct SearchViewModelTests {
 
   private func makeViewModel(
     grapes: Result<[Grape], ContentError>,
-    regions: Result<[Region], ContentError>
+    regions: Result<[Region], ContentError>,
+    descriptors: Result<[Descriptor], ContentError> = .success([])
   ) -> SearchViewModel {
     SearchViewModel(
       grapeRepository: FakeGrapeRepository(result: grapes),
-      regionRepository: FakeRegionRepository(result: regions)
+      regionRepository: FakeRegionRepository(result: regions),
+      descriptorRepository: FakeDescriptorRepository(result: descriptors)
     )
   }
 
@@ -95,6 +97,47 @@ struct SearchViewModelTests {
     }
   }
 
+  @Test("load() fails if the descriptor repository fails")
+  func loadFailsOnDescriptorError() async {
+    let viewModel = makeViewModel(
+      grapes: .success(grapes),
+      regions: .success(regions),
+      descriptors: .failure(.notFound(id: "descriptors"))
+    )
+    await viewModel.load()
+    guard case .failed = viewModel.state else {
+      Issue.record("expected .failed, got \(viewModel.state)")
+      return
+    }
+  }
+
+  @Test("queries match grapes by aroma descriptor once loaded")
+  func aromaQuery() async {
+    let syrah = GrapeFixture.make(
+      id: "syrah",
+      names: LocalizedText(values: ["es": "Syrah"]),
+      aromas: [Grape.AromaReference(descriptorId: "black-pepper", kind: .primary)]
+    )
+    let viewModel = makeViewModel(
+      grapes: .success([syrah]),
+      regions: .success([]),
+      descriptors: .success([
+        DescriptorFixture.make(
+          id: "black-pepper", names: LocalizedText(values: ["es": "Pimienta negra"]),
+          family: .spiced)
+      ])
+    )
+    await viewModel.load()
+    viewModel.query = "pimienta"
+    #expect(
+      viewModel.results == [
+        .grape(
+          id: "syrah", name: syrah.names, color: .red,
+          match: .aroma(name: "Pimienta negra", kind: .primary))
+      ]
+    )
+  }
+
   @Test("results follow the query once loaded")
   func resultsFollowQuery() async {
     let viewModel = makeViewModel(grapes: .success(grapes), regions: .success(regions))
@@ -106,7 +149,7 @@ struct SearchViewModelTests {
     viewModel.query = "cot"
     #expect(
       viewModel.results
-        == [.grape(id: "malbec", name: grapes[0].names, color: .red, matchedAlias: "Côt")]
+        == [.grape(id: "malbec", name: grapes[0].names, color: .red, match: .alias("Côt"))]
     )
 
     viewModel.query = "riesling"

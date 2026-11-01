@@ -57,7 +57,11 @@ struct AppContainer {
   }
 
   func makeSearchFeatureFactory() -> SearchFeatureFactory {
-    SearchFeatureFactory(grapeRepository: grapeRepository, regionRepository: regionRepository)
+    SearchFeatureFactory(
+      grapeRepository: grapeRepository,
+      regionRepository: regionRepository,
+      descriptorRepository: descriptorRepository
+    )
   }
 
   func makeAboutFeatureFactory() -> AboutFeatureFactory {

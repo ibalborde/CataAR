@@ -43,7 +43,7 @@
     },
     "search.idle.description" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscá cepas por nombre o sinónimo, y zonas por nombre." } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Buscá cepas por nombre, sinónimo o aroma (violeta, pimienta negra…) y zonas por nombre." } }
       }
     },
     "search.idle.title" : {
@@ -53,12 +53,27 @@
     },
     "search.prompt" : {
       "localizations" : {
-        "es" : { "stringUnit" : { "state" : "translated", "value" : "Malbec, Côt, Luján de Cuyo…" } }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Malbec, Côt, Luján, violeta…" } }
       }
     },
     "search.result.alias %@" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "También conocida como %@" } }
+      }
+    },
+    "search.result.aroma.primary %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aroma primario: %@" } }
+      }
+    },
+    "search.result.aroma.secondary %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aroma secundario: %@" } }
+      }
+    },
+    "search.result.aroma.tertiary %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aroma terciario: %@" } }
       }
     },
     "search.title" : {

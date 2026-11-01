@@ -5,10 +5,16 @@ import SwiftUI
 public struct SearchFeatureFactory {
   private let grapeRepository: GrapeRepository
   private let regionRepository: RegionRepository
+  private let descriptorRepository: DescriptorRepository
 
-  public init(grapeRepository: GrapeRepository, regionRepository: RegionRepository) {
+  public init(
+    grapeRepository: GrapeRepository,
+    regionRepository: RegionRepository,
+    descriptorRepository: DescriptorRepository
+  ) {
     self.grapeRepository = grapeRepository
     self.regionRepository = regionRepository
+    self.descriptorRepository = descriptorRepository
   }
 
   public func makeRoot(
@@ -18,7 +24,8 @@ public struct SearchFeatureFactory {
     SearchView(
       viewModel: SearchViewModel(
         grapeRepository: grapeRepository,
-        regionRepository: regionRepository
+        regionRepository: regionRepository,
+        descriptorRepository: descriptorRepository
       ),
       onSelectGrape: onSelectGrape,
       onSelectRegion: onSelectRegion

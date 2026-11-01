@@ -10,10 +10,16 @@ public final class SearchViewModel {
 
   private let grapeRepository: GrapeRepository
   private let regionRepository: RegionRepository
+  private let descriptorRepository: DescriptorRepository
 
-  public init(grapeRepository: GrapeRepository, regionRepository: RegionRepository) {
+  public init(
+    grapeRepository: GrapeRepository,
+    regionRepository: RegionRepository,
+    descriptorRepository: DescriptorRepository
+  ) {
     self.grapeRepository = grapeRepository
     self.regionRepository = regionRepository
+    self.descriptorRepository = descriptorRepository
   }
 
   public var results: [SearchResult] {
@@ -30,7 +36,9 @@ public final class SearchViewModel {
     do {
       async let grapes = grapeRepository.allGrapes()
       async let regions = regionRepository.allRegions()
-      let index = try await SearchIndex(grapes: grapes, regions: regions)
+      async let descriptors = descriptorRepository.allDescriptors()
+      let index = try await SearchIndex(
+        grapes: grapes, regions: regions, descriptors: descriptors)
       state = index.isEmpty ? .empty : .loaded(index)
     } catch {
       state = .failed(error)

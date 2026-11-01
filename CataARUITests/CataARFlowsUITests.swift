@@ -56,6 +56,20 @@ final class CataARFlowsUITests: XCTestCase {
   }
 
   @MainActor
+  func testSearchFindsGrapesByAroma() {
+    app.tabBars.buttons["Buscar"].tap()
+    let field = app.searchFields.firstMatch
+    XCTAssertTrue(field.waitForExistence(timeout: 5))
+    field.tap()
+    field.typeText("violeta")
+
+    let malbec = app.buttons["Malbec, Aroma primario: Violeta"]
+    XCTAssertTrue(malbec.waitForExistence(timeout: 5))
+    malbec.tap()
+    XCTAssertTrue(app.navigationBars["Malbec"].waitForExistence(timeout: 5))
+  }
+
+  @MainActor
   func testRegionsListIsHierarchical() {
     app.tabBars.buttons["Zonas"].tap()
     let argentina = app.buttons["Argentina, País"]

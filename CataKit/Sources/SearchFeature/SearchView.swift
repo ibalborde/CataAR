@@ -72,7 +72,8 @@ public struct SearchView: View {
       SearchView(
         viewModel: SearchViewModel(
           grapeRepository: PreviewCatalog.grapeRepository,
-          regionRepository: PreviewCatalog.regionRepository
+          regionRepository: PreviewCatalog.regionRepository,
+          descriptorRepository: PreviewCatalog.descriptorRepository
         ),
         onSelectGrape: { _ in },
         onSelectRegion: { _ in }
@@ -85,7 +86,8 @@ public struct SearchView: View {
       SearchView(
         viewModel: SearchViewModel(
           grapeRepository: FakeGrapeRepository(result: .failure(.notFound(id: "grapes"))),
-          regionRepository: FakeRegionRepository(result: .success([]))
+          regionRepository: FakeRegionRepository(result: .success([])),
+          descriptorRepository: PreviewCatalog.descriptorRepository
         ),
         onSelectGrape: { _ in },
         onSelectRegion: { _ in }
