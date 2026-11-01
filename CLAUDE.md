@@ -38,6 +38,7 @@ CataAR/
 │  │  ├─ GrapesFeature/
 │  │  ├─ RegionsFeature/
 │  │  ├─ SearchFeature/
+│  │  ├─ AboutFeature/        # Acerca de: versiones, fuentes, aviso legal (Ley 24.788)
 │  │  └─ TestSupport/         # fakes, fixtures y builders compartidos por tests y previews
 │  └─ Tests/
 │     ├─ DomainTests/
@@ -167,8 +168,9 @@ Cambiar el esquema = subir `schemaVersion`, actualizar DTOs, mappers, fixtures y
 
 ## Comandos
 
-Simulador: definir una vez `SIM='platform=iOS Simulator,name=iPhone 17'` (ajustar al que liste
-`xcrun simctl list devices available`).
+Simulador: definir una vez `SIM='platform=iOS Simulator,name=iPhone 17,OS=26.2'`.
+El runtime iOS 26.4 (aparece duplicado en `xcrun simctl list devices available`) cuelga `xcodebuild test`
+sin output; usar 26.2 hasta que se arregle. Para feedback rápido: `cd CataKit && swift test` (macOS).
 
 ```bash
 # Tests del paquete (rápido, lo que más vas a correr)
