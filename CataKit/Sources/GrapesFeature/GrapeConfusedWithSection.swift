@@ -9,16 +9,14 @@ struct GrapeConfusedWithSection: View {
 
   var body: some View {
     if !confusedWith.isEmpty {
-      VStack(alignment: .leading, spacing: Spacing.s) {
+      VStack(alignment: .leading, spacing: Spacing.m) {
         Text(String(localized: "grapes.detail.confusedWith", bundle: .module))
           .font(.title3.bold())
         ForEach(confusedWith, id: \.grapeId) { entry in
           Button {
             onSelectGrape(entry.grapeId)
           } label: {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-              Text(grapeNames[entry.grapeId] ?? entry.grapeId)
-                .font(.headline)
+            CrossLinkLabel(grapeNames[entry.grapeId] ?? entry.grapeId) {
               Text(entry.howToTell.es)
                 .font(.callout)
                 .foregroundStyle(.secondary)

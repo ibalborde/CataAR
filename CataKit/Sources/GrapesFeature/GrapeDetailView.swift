@@ -70,6 +70,7 @@ private struct GrapeDetailContentView: View {
         )
         GrapeRegionalExpressionsSection(
           regionalExpressions: detail.grape.regionalExpressions,
+          regionNames: detail.regionNames,
           onSelectRegion: onSelectRegion
         )
         GrapeSourcesSection(sources: detail.grape.sources)
@@ -87,7 +88,8 @@ private struct GrapeDetailContentView: View {
         viewModel: GrapeDetailViewModel(
           grapeId: "malbec",
           grapeRepository: PreviewCatalog.grapeRepository,
-          descriptorRepository: PreviewCatalog.descriptorRepository
+          descriptorRepository: PreviewCatalog.descriptorRepository,
+          regionRepository: PreviewCatalog.regionRepository
         ),
         onSelectGrape: { _ in },
         onSelectRegion: { _ in }
@@ -101,7 +103,8 @@ private struct GrapeDetailContentView: View {
         viewModel: GrapeDetailViewModel(
           grapeId: "inexistente",
           grapeRepository: PreviewCatalog.grapeRepository,
-          descriptorRepository: PreviewCatalog.descriptorRepository
+          descriptorRepository: PreviewCatalog.descriptorRepository,
+          regionRepository: PreviewCatalog.regionRepository
         ),
         onSelectGrape: { _ in },
         onSelectRegion: { _ in }

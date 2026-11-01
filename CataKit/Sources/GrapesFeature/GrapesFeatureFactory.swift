@@ -5,15 +5,18 @@ import SwiftUI
 public struct GrapesFeatureFactory {
   private let grapeRepository: GrapeRepository
   private let descriptorRepository: DescriptorRepository
+  private let regionRepository: RegionRepository
   private let onSelectRegion: (String) -> Void
 
   public init(
     grapeRepository: GrapeRepository,
     descriptorRepository: DescriptorRepository,
+    regionRepository: RegionRepository,
     onSelectRegion: @escaping (String) -> Void
   ) {
     self.grapeRepository = grapeRepository
     self.descriptorRepository = descriptorRepository
+    self.regionRepository = regionRepository
     self.onSelectRegion = onSelectRegion
   }
 
@@ -29,7 +32,8 @@ public struct GrapesFeatureFactory {
       viewModel: GrapeDetailViewModel(
         grapeId: grapeId,
         grapeRepository: grapeRepository,
-        descriptorRepository: descriptorRepository
+        descriptorRepository: descriptorRepository,
+        regionRepository: regionRepository
       ),
       onSelectGrape: onSelectGrape,
       onSelectRegion: onSelectRegion

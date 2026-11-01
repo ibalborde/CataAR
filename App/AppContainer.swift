@@ -26,6 +26,7 @@ struct AppContainer {
     GrapesFeatureFactory(
       grapeRepository: grapeRepository,
       descriptorRepository: descriptorRepository,
+      regionRepository: regionRepository,
       onSelectRegion: onSelectRegion
     )
   }

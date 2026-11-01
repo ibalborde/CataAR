@@ -10,15 +10,18 @@ public final class GrapeDetailViewModel {
   private let grapeId: String
   private let grapeRepository: GrapeRepository
   private let descriptorRepository: DescriptorRepository
+  private let regionRepository: RegionRepository
 
   public init(
     grapeId: String,
     grapeRepository: GrapeRepository,
-    descriptorRepository: DescriptorRepository
+    descriptorRepository: DescriptorRepository,
+    regionRepository: RegionRepository
   ) {
     self.grapeId = grapeId
     self.grapeRepository = grapeRepository
     self.descriptorRepository = descriptorRepository
+    self.regionRepository = regionRepository
   }
 
   public func load() async {
@@ -27,7 +30,10 @@ public final class GrapeDetailViewModel {
       let grape = try await grapeRepository.grape(id: grapeId)
       async let descriptorsTask = descriptorRepository.allDescriptors()
       async let allGrapesTask = grapeRepository.allGrapes()
-      let (allDescriptors, allGrapes) = try await (descriptorsTask, allGrapesTask)
+      async let allRegionsTask = regionRepository.allRegions()
+      let (allDescriptors, allGrapes, allRegions) = try await (
+        descriptorsTask, allGrapesTask, allRegionsTask
+      )
 
       let neededDescriptorIds = Set(grape.aromas.map(\.descriptorId))
       let descriptors = Dictionary(
@@ -45,8 +51,21 @@ public final class GrapeDetailViewModel {
           .map { ($0.id, $0.names.es) }
       )
 
+      let neededRegionIds = Set(grape.regionalExpressions.map(\.regionId))
+      let regionNames = Dictionary(
+        uniqueKeysWithValues:
+          allRegions
+          .filter { neededRegionIds.contains($0.id) }
+          .map { ($0.id, $0.names.es) }
+      )
+
       state = .loaded(
-        GrapeDetailContent(grape: grape, descriptors: descriptors, grapeNames: grapeNames)
+        GrapeDetailContent(
+          grape: grape,
+          descriptors: descriptors,
+          grapeNames: grapeNames,
+          regionNames: regionNames
+        )
       )
     } catch {
       state = .failed(error)

@@ -16,7 +16,7 @@ struct RegionKeyGrapesSection: View {
           Button {
             onSelectGrape(grapeId)
           } label: {
-            Text(grapeNames[grapeId] ?? grapeId)
+            CrossLinkLabel(grapeNames[grapeId] ?? grapeId)
           }
           .buttonStyle(.plain)
         }

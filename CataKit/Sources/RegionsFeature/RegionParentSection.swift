@@ -17,6 +17,7 @@ struct RegionParentSection: View {
           Text(parentName)
             .font(.subheadline.weight(.semibold))
         }
+        .foregroundStyle(.tint)
       }
       .buttonStyle(.plain)
     }
