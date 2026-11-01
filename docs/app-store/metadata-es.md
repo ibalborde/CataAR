@@ -63,5 +63,4 @@ resultante a partir del cuestionario.
 ## Pendiente del dueño
 - URL pública de la política de privacidad (docs/privacy-policy.md) y email de contacto.
 - URL de soporte.
-- Ícono definitivo (el actual es un placeholder).
 - Prueba en TestFlight en dispositivo real.
