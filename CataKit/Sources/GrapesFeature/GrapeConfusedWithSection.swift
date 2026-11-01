@@ -10,8 +10,7 @@ struct GrapeConfusedWithSection: View {
   var body: some View {
     if !confusedWith.isEmpty {
       VStack(alignment: .leading, spacing: Spacing.m) {
-        Text(String(localized: "grapes.detail.confusedWith", bundle: .module))
-          .font(.title3.bold())
+        SectionHeader(String(localized: "grapes.detail.confusedWith", bundle: .module))
         ForEach(confusedWith, id: \.grapeId) { entry in
           Button {
             onSelectGrape(entry.grapeId)

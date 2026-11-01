@@ -10,8 +10,7 @@ struct GrapeRegionalExpressionsSection: View {
   var body: some View {
     if !regionalExpressions.isEmpty {
       VStack(alignment: .leading, spacing: Spacing.m) {
-        Text(String(localized: "grapes.detail.regionalExpressions", bundle: .module))
-          .font(.title3.bold())
+        SectionHeader(String(localized: "grapes.detail.regionalExpressions", bundle: .module))
         ForEach(regionalExpressions, id: \.regionId) { expression in
           Button {
             onSelectRegion(expression.regionId)

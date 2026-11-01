@@ -8,8 +8,7 @@ struct GrapeAromasSection: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.s) {
-      Text(String(localized: "grapes.detail.aromas", bundle: .module))
-        .font(.title3.bold())
+      SectionHeader(String(localized: "grapes.detail.aromas", bundle: .module))
       AromaGroupRow(labelKey: "grapes.detail.aromas.primary", names: names(for: .primary))
       AromaGroupRow(labelKey: "grapes.detail.aromas.secondary", names: names(for: .secondary))
       AromaGroupRow(labelKey: "grapes.detail.aromas.tertiary", names: names(for: .tertiary))
@@ -32,6 +31,7 @@ private struct AromaGroupRow: View {
       VStack(alignment: .leading, spacing: Spacing.xs) {
         Text(String(localized: labelKey, bundle: .module))
           .font(.subheadline.weight(.semibold))
+          .subsectionHeading()
         Text(names.joined(separator: ", "))
       }
     }

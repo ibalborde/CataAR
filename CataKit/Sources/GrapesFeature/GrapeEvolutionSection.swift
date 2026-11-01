@@ -7,8 +7,7 @@ struct GrapeEvolutionSection: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.s) {
-      Text(String(localized: "grapes.detail.evolution", bundle: .module))
-        .font(.title3.bold())
+      SectionHeader(String(localized: "grapes.detail.evolution", bundle: .module))
       EvolutionRow(titleKey: "grapes.detail.evolution.young", text: evolution.young.es)
       EvolutionRow(titleKey: "grapes.detail.evolution.aged", text: evolution.aged.es)
       Text(agingPotentialText)
@@ -34,6 +33,7 @@ private struct EvolutionRow: View {
     VStack(alignment: .leading, spacing: Spacing.xs) {
       Text(String(localized: titleKey, bundle: .module))
         .font(.headline)
+        .subsectionHeading()
       Text(text)
     }
   }

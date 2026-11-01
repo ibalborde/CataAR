@@ -36,6 +36,16 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Altitud" } }
       }
     },
+    "regions.detail.altitude.range %lld %lld" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld–%2$lld m" } }
+      }
+    },
+    "regions.detail.altitude.range.spoken %lld %lld" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%1$lld a %2$lld metros" } }
+      }
+    },
     "regions.detail.climate" : {
       "localizations" : {
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Clima" } }
@@ -51,11 +61,14 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Cepas principales" } }
       }
     },
+    "regions.detail.parent %@" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pertenece a %@" } }
+      }
+    },
     "regions.detail.protectedDesignations" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : { "state" : "translated", "value" : "Denominaciones protegidas" }
-        }
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Denominaciones protegidas" } }
       }
     },
     "regions.detail.soils" : {

@@ -10,8 +10,7 @@ struct RegionKeyGrapesSection: View {
   var body: some View {
     if !keyGrapeIds.isEmpty {
       VStack(alignment: .leading, spacing: Spacing.s) {
-        Text(String(localized: "regions.detail.keyGrapes", bundle: .module))
-          .font(.title3.bold())
+        SectionHeader(String(localized: "regions.detail.keyGrapes", bundle: .module))
         ForEach(keyGrapeIds, id: \.self) { grapeId in
           Button {
             onSelectGrape(grapeId)

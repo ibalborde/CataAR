@@ -10,7 +10,14 @@ struct RegionGeographySection: View {
       if let altitude = region.altitudeMeters {
         LabeledRow(
           titleKey: "regions.detail.altitude",
-          value: "\(altitude.min)–\(altitude.max) m"
+          value: String(
+            localized: "regions.detail.altitude.range \(altitude.min) \(altitude.max)",
+            bundle: .module
+          ),
+          accessibilityValue: String(
+            localized: "regions.detail.altitude.range.spoken \(altitude.min) \(altitude.max)",
+            bundle: .module
+          )
         )
       }
       if let climate = region.climate {
@@ -29,15 +36,20 @@ struct RegionGeographySection: View {
 private struct LabeledRow: View {
   let titleKey: String.LocalizationValue
   let value: String
+  let accessibilityValue: String
 
   var body: some View {
+    let title = String(localized: titleKey, bundle: .module)
     HStack {
-      Text(String(localized: titleKey, bundle: .module))
+      Text(title)
         .font(.subheadline.weight(.semibold))
       Spacer()
       Text(value)
         .foregroundStyle(.secondary)
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(title)
+    .accessibilityValue(accessibilityValue)
   }
 }
 
@@ -49,6 +61,7 @@ private struct LabeledBlock: View {
     VStack(alignment: .leading, spacing: Spacing.xs) {
       Text(String(localized: titleKey, bundle: .module))
         .font(.headline)
+        .subsectionHeading()
       Text(text)
     }
   }

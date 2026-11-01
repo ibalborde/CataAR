@@ -20,6 +20,7 @@ struct RegionParentSection: View {
         .foregroundStyle(.tint)
       }
       .buttonStyle(.plain)
+      .accessibilityLabel(String(localized: "regions.detail.parent \(parentName)", bundle: .module))
     }
   }
 }

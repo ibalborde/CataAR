@@ -17,8 +17,7 @@ struct GrapeStructureSection: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: Spacing.s) {
-      Text(String(localized: "grapes.detail.structure", bundle: .module))
-        .font(.title3.bold())
+      SectionHeader(String(localized: "grapes.detail.structure", bundle: .module))
       ForEach(rows, id: \.key) { row in
         StructureRow(labelKey: row.labelKey, value: row.value)
       }
