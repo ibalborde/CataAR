@@ -1,0 +1,16 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "tab.grapes" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cepas" } }
+      }
+    },
+    "tab.regions" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Zonas" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

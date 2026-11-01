@@ -1,0 +1,93 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "regionLevel.country" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "País" } }
+      }
+    },
+    "regionLevel.department" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Departamento" } }
+      }
+    },
+    "regionLevel.district" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Distrito" } }
+      }
+    },
+    "regionLevel.gi" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Indicación Geográfica" } }
+      }
+    },
+    "regionLevel.province" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Provincia" } }
+      }
+    },
+    "regionLevel.region" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Región" } }
+      }
+    },
+    "regions.detail.altitude" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Altitud" } }
+      }
+    },
+    "regions.detail.climate" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Clima" } }
+      }
+    },
+    "regions.detail.error" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar la ficha" } }
+      }
+    },
+    "regions.detail.keyGrapes" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cepas principales" } }
+      }
+    },
+    "regions.detail.protectedDesignations" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : { "state" : "translated", "value" : "Denominaciones protegidas" }
+        }
+      }
+    },
+    "regions.detail.soils" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Suelos" } }
+      }
+    },
+    "regions.detail.sources" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Fuentes" } }
+      }
+    },
+    "regions.detail.wineStyle" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estilo de vino" } }
+      }
+    },
+    "regions.list.empty" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay zonas cargadas" } }
+      }
+    },
+    "regions.list.error" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cargar la lista" } }
+      }
+    },
+    "regions.list.title" : {
+      "localizations" : {
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Zonas" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

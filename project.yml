@@ -26,6 +26,8 @@ targets:
         product: DesignSystem
       - package: CataKit
         product: GrapesFeature
+      - package: CataKit
+        product: RegionsFeature
     settings:
       base:
         SWIFT_VERSION: "6.0"

@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "TestSupport", targets: ["TestSupport"]),
         .library(name: "GrapesFeature", targets: ["GrapesFeature"]),
+        .library(name: "RegionsFeature", targets: ["RegionsFeature"]),
     ],
     targets: [
         .target(
@@ -36,6 +37,11 @@ let package = Package(
             dependencies: ["Domain", "DesignSystem"],
             resources: [.process("Strings")]
         ),
+        .target(
+            name: "RegionsFeature",
+            dependencies: ["Domain", "DesignSystem"],
+            resources: [.process("Strings")]
+        ),
         .testTarget(
             name: "DomainTests",
             dependencies: ["Domain"]
@@ -51,6 +57,10 @@ let package = Package(
         .testTarget(
             name: "GrapesFeatureTests",
             dependencies: ["GrapesFeature", "TestSupport"]
+        ),
+        .testTarget(
+            name: "RegionsFeatureTests",
+            dependencies: ["RegionsFeature", "TestSupport"]
         ),
     ],
     swiftLanguageModes: [.v6]

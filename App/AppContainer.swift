@@ -2,6 +2,7 @@ import ContentBundle
 import Data
 import Domain
 import GrapesFeature
+import RegionsFeature
 
 @MainActor
 struct AppContainer {
@@ -25,6 +26,16 @@ struct AppContainer {
       grapeRepository: grapeRepository,
       descriptorRepository: descriptorRepository,
       onSelectRegion: onSelectRegion
+    )
+  }
+
+  func makeRegionsFeatureFactory(onSelectGrape: @escaping (String) -> Void)
+    -> RegionsFeatureFactory
+  {
+    RegionsFeatureFactory(
+      regionRepository: regionRepository,
+      grapeRepository: grapeRepository,
+      onSelectGrape: onSelectGrape
     )
   }
 }
