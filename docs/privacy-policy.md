@@ -31,4 +31,4 @@ Si esta política cambia, se publicará aquí con una nueva fecha de actualizaci
 
 ## Contacto
 
-[email de contacto]
+[maximilianoibalborde@gmail.com](mailto:maximilianoibalborde@gmail.com)

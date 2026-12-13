@@ -1,0 +1,5 @@
+title: CataAR
+description: Guía de cata de vinos argentinos para estudiantes de sommelier.
+lang: es
+exclude:
+  - app-store

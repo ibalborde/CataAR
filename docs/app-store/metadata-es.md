@@ -60,7 +60,10 @@ La app trata íntegramente sobre vino: en "Alcohol, Tobacco, or Drug Use or Refe
 frecuencia real (el contenido es informativo/educativo, sin promoción de consumo). Apple calcula la clasificación
 resultante a partir del cuestionario.
 
+## URLs
+- Política de privacidad: https://ibalborde.github.io/CataAR/privacy-policy.html
+- Soporte: https://ibalborde.github.io/CataAR/support.html
+- Marketing (opcional): https://ibalborde.github.io/CataAR/
+
 ## Pendiente del dueño
-- URL pública de la política de privacidad (docs/privacy-policy.md) y email de contacto.
-- URL de soporte.
 - Prueba en TestFlight en dispositivo real.
